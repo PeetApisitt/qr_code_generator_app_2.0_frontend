@@ -3,6 +3,7 @@ import io
 import qrcode
 import requests
 import streamlit as st
+from datetime import datetime
 
 # API Setup
 API_URL = st.secrets["API_URL"]
@@ -96,6 +97,12 @@ def update_qr_code(selected_location):
             full_url = data["full_url"]
             readable_time = data["readable_time"]
             current_ts = data["timestamp"]
+            current_second = datetime.now().second
+
+            if "qr_code_text" not in st.session_state or current_second % 6 == 0:
+                st.session_state["qr_code_text"] = (
+                    f"QR Code Time : {readable_time}\nTime Stamp   : {current_ts}"
+                )
 
             qr = qrcode.QRCode(
                 version=None,
@@ -130,7 +137,7 @@ def update_qr_code(selected_location):
                 )
 
                 st.code(
-                    f"QR Code Time : {readable_time}\nTime Stamp   : {current_ts}",
+                    st.session_state["qr_code_text"],
                     language="text",
             )
         else:
