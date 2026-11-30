@@ -97,11 +97,6 @@ def update_qr_code(selected_location):
             readable_time = data["readable_time"]
             current_ts = data["timestamp"]
 
-            if "qr_code_text" not in st.session_state or int(readable_time[-2:]) % 6 == 0:
-                st.session_state["qr_code_text"] = (
-                    f"QR Code Time : {readable_time}\nTime Stamp   : {current_ts}"
-                )
-
             qr = qrcode.QRCode(
                 version=None,
                 error_correction=qrcode.constants.ERROR_CORRECT_M,
@@ -134,8 +129,13 @@ def update_qr_code(selected_location):
                     unsafe_allow_html=True,
                 )
 
+                if "qr_time" not in st.session_state or int(readable_time[-2:]) % 6 == 0:
+                    st.session_state["qr_time"] = (
+                    f"QR Code Time : {readable_time}\nTime Stamp   : {current_ts}"
+                )
+
                 st.code(
-                    st.session_state["qr_code_text"],
+                    st.session_state["qr_time"],
                     language="text",
             )
         else:
