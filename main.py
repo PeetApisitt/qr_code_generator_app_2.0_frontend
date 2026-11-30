@@ -2,8 +2,8 @@ import base64
 import io
 import qrcode
 import requests
+import datetime
 import streamlit as st
-from datetime import datetime
 
 # API Setup
 API_URL = st.secrets["API_URL"]
@@ -97,7 +97,7 @@ def update_qr_code(selected_location):
             full_url = data["full_url"]
             readable_time = data["readable_time"]
             current_ts = data["timestamp"]
-            current_second = datetime.now().second
+            current_second = datetime.datetime.now().second
 
             if "qr_code_text" not in st.session_state or current_second % 6 == 0:
                 st.session_state["qr_code_text"] = (
